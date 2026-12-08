@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <main class="dashboard">
+        <header class="dash-header">
+            <div>
+                <h1>Employee Management Dashboard</h1>
+                <p>Add, search, update and remove employee records</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total Employees</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+        </header>
+
+        <!-- Registration / Edit form -->
+        <section class="card" id="formSection">
+            <h2 id="formTitle">Add Employee</h2>
+
+            <form id="employeeForm" novalidate>
+                <div class="grid">
+                    <div class="field">
+                        <label for="employeeId">Employee ID</label>
+                        <input type="text" id="employeeId" name="employeeId" placeholder="EMP101">
+                        <small class="error" id="employeeIdError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="employeeName">Employee Name</label>
+                        <input type="text" id="employeeName" name="employeeName" placeholder="Arun Kumar">
+                        <small class="error" id="employeeNameError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="arun@gmail.com">
+                        <small class="error" id="emailError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="9876543210" maxlength="10">
+                        <small class="error" id="phoneNumberError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" name="department" placeholder="IT">
+                        <small class="error" id="departmentError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="designation">Designation</label>
+                        <input type="text" id="designation" name="designation" placeholder="Java Developer">
+                        <small class="error" id="designationError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="salary">Salary</label>
+                        <input type="number" id="salary" name="salary" placeholder="35000" min="0" step="0.01">
+                        <small class="error" id="salaryError"></small>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Add Employee</button>
+                    <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Search + table -->
+        <section class="card">
+            <div class="table-toolbar">
+                <h2>Employee Details</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by Employee ID (e.g. EMP101)">
+                    <button type="button" class="btn btn-primary" id="searchBtn">Search</button>
+                    <button type="button" class="btn btn-secondary" id="clearSearchBtn">Clear Search</button>
+                </div>
+            </div>
+
+            <p class="result-info" id="resultInfo"></p>
+
+            <div class="table-wrapper" id="tableWrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Salary</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTableBody"></tbody>
+                </table>
+            </div>
+
+            <p class="empty-state" id="emptyState" hidden></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
